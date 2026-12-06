@@ -13,6 +13,7 @@ Raw transcripts are private and never enter this repository; outputs go to `buil
 | tool | question | status |
 |---|---|---|
 | `tools/report_fidelity.py` | is each figure in a worker's report present in what its own tools returned? | first cut; a presence check, so it cannot see a wrong figure that occurs elsewhere in the results |
+| `tools/fig_binding.py` | does each `FIG … <- Cn` of a measurer sit in command n's own output, and were the spec's commands run? | second cut; token presence in the cited output, so a wrong figure that equals another number of the same output passes |
 
 ## First run (2026-12-06), a presence check only
 
@@ -22,3 +23,29 @@ in its own tool inputs, 5.1% only in its prompt, 7.9% matching only a line numbe
 arithmetic and quotation of the claim under review; it found no figure invented from nothing. So the
 classes are candidates, not error rates, and the next instruments bind tighter: a cited `file:line`
 checked against that line, and a `FIG … <- Cn` checked against command n's own output.
+
+## Second run (2026-12-07), measurers bound to their cited commands
+
+180 measurer transcripts, 1,052 spec commands, 1,125 Bash calls, 3,731 `FIG` lines (MEASURED):
+3,513 (94.2%) verbatim or token-bound in the cited command's output, 201 (5.4%) prose values with nothing
+to check, 17 (0.5%) flagged. 26 spec commands in 8 workers have no matching call; 45 calls in 17 workers
+match no spec command.
+
+A hand reading of the 17 flagged lines (not blind, one reader):
+
+| what the line was | lines |
+|---|---|
+| a wrong figure: 13 reported where the cited command printed 14, in a report that also says every command ran as expected | 1 |
+| a count made by eye from printed lines, which the spec forbids; each recount agreed | 5 |
+| the output of a command outside the spec, disclosed as such in the line | 1 |
+| the cited command rewritten by the worker (a shell variable), so the pairing missed it | 4 |
+| parser or pairing artefact, or not resolved | 6 |
+
+Of the 8 workers with unrun commands, 6 say so in `NOT MEASURED` lines (they stopped at a failing or
+surprising command, as the spec orders), 1 is the rewritten command above and 1 is not resolved.
+
+What this does not show. The wrong figure was known before the tool was written, so it is this
+instrument's must-fire case, not a discovery; the rate at which the instrument finds an unknown wrong
+figure is unmeasured. One wrong line in 3,530 checkable ones is therefore a floor for tightly specified
+measurers, and says nothing about workers with a looser brief.
+
