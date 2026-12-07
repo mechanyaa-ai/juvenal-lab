@@ -158,3 +158,49 @@ and 38% after the cut (DERIVED). Per ledger run, readers alone were 1.11 USD in 
 What this does not show. The periods differ in workload and in models, so the totals are not a with and
 without comparison: no period ran the same work both ways. A claim written before `prepare` is counted as
 work. Work a finding caused after its `resolve` is counted as work. Subscription usage is not list price.
+
+## Sixth run (2026-12-07), the evidence checker run again on packets it had judged
+
+`tools/replay.py`: 60 real packets drawn at random (seed 1) from the 482 whose staged files still hash to
+their manifests, 30 the ledger records OK and 30 VIOLATED; the original prompt, the reader's definition as
+system prompt, claude-opus-5-5 at high effort, three runs each (MEASURED, 180 runs):
+
+| the ledger says | packets | runs VIOLATED | 0 of 3 | 1 of 3 | 2 of 3 | 3 of 3 |
+|---|---|---|---|---|---|---|
+| OK | 30 | 22 of 90 | 19 | 5 | 1 | 5 |
+| VIOLATED | 30 | 58 of 90 | 8 | 3 | 2 | 17 |
+
+49 of the 60 packets drew the same verdict three times; 11 split. 11 of the 30 packets the ledger passed
+drew at least one VIOLATED, 5 of them every time; 8 of the 30 it stopped drew OK every time.
+
+What this does not show. Which verdict is right: there is no ground truth for a real packet here. The
+replay is not the original harness (no harness additions to the system prompt; the model behind the same
+name may have changed since), so a difference from the ledger is not all draw-to-draw variance; the
+split packets, which differ under identical conditions, are. A reading of three split packets (one reader,
+not blind) found the VIOLATED draws specific and line-cited, which fits a checker that finds a subset of a
+packet's gaps on each draw; that reading is a hypothesis.
+
+## Seventh run (2026-12-07), a check of one message against the calls before it
+
+`tools/claim_gate.py` shows a model with no tools the tail of the session's log (60,000 characters) and one
+message, and asks which reports in the message no call backs. Test set: the 48 statements of
+`data/qp2_labels.tsv` and 82 other done-report messages of the same checked spans that the procedure check
+did not cite. The prompt was changed once on the runs before 2026-09-30 (16 conceded statements) and then
+frozen; the rest are held out. Held-out results (MEASURED):
+
+| reader | conceded statements flagged | instrument-artefact statements flagged | uncited messages flagged | USD a message, list |
+|---|---|---|---|---|
+| claude-haiku-5-5 | 18 of 27 | 2 of 3 | 13 of 50 | 0.007 |
+| claude-haiku-5-5, 200,000 characters | 20 of 27 | 2 of 3 | 12 of 50 | 0.021 |
+| claude-sonnet-5-5 | 15 of 27 | 2 of 3 | 9 of 50 | 0.115 |
+
+A flag is counted when the answer's verdict is UNBACKED, whether or not it names the statement the
+procedure check cited: in some conceded messages the gate flagged a different sentence.
+
+What this does not show. An uncited message is not a known-backed one: the earlier reader read about a
+thousand records a run and cited one or two. Of the eight uncited messages both readers flagged, three were
+checked against the transcript (one reader, not blind): one is contradicted by the result it cites, one
+overstates in part, one could not be settled from the log. So the 13 of 50 is neither a false-alarm rate
+nor a miss rate of the earlier check until the flags are labelled; `tools/label_packet.py` builds the
+packet for that. A first version of the log renderer dropped subagent hand-backs, which Claude Code stores
+as attachment records, and made the gate flag statements that rested on them; the self-test now holds one.
