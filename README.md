@@ -244,3 +244,28 @@ run), so these are rates of flags, not of false statements. The periods differ i
 the sessions wrote to the maintainer, not only in the checks. The three-point difference across the cut
 is inside what two samples of 400 give by chance; the fifteen-point drop when the first checker arrived
 is not. Nothing here separates the checker's effect from everything else that changed that week.
+
+## Tenth run (2026-12-07), the same packets under other readers
+
+`tools/replay.py run --arm sonnet|haiku|neutral`: the checker's prompt and tools unchanged, the reader
+model changed (sonnet, haiku), or the model kept and only the sentence telling the reader to assume the
+claim is "competent and wrong" removed (neutral). One run per item; the original reader's row is its
+first run of three on the unchanged packets and its single run on the planted ones (MEASURED).
+
+| reader | USD a run, 137 items | median s | VIOLATED, 30 packets the ledger passed | VIOLATED, 30 it rejected | figure plant named (24) | NOT TESTED plant named (23) | missing file named (30) |
+|---|---|---|---|---|---|---|---|
+| opus-5-5, original prompt | 0.63 | 45 | 7 | 21 | 22 | 16 | 10 |
+| sonnet-5-5 | 0.41 | 77 | 15 | 27 | 20 | 23 | 12 |
+| haiku-5-5 | 0.07 | 137 | 29 | 28 | 15 | 21 | 11 |
+| opus-5-5, neutral prompt (60 unchanged packets only, 0.71 a run against 0.69) | - | 47 | 7 | 21 | - | - | - |
+
+The neutral reader gave the same verdict as the original reader's first run on 56 of 60 packets, which
+is no further apart than two runs of the original reader are from each other.
+
+What this shows and does not. Haiku answers VIOLATED to nearly every packet, so its verdict separates
+nothing. Sonnet costs about two thirds of Opus a run, takes longer, and rejects twice as many of the
+packets the ledger passed; whether those extra rejections are right is not measured, and more rejections
+mean more rounds per action. Removing the adversarial sentence changed neither the rate nor the cost,
+on one run of 60 packets. No reader names a cited file that is missing more than 12 times in 30, which a
+mechanical existence test would do every time. One run each: differences of a few packets are within
+the run-to-run spread the sixth run measured.
