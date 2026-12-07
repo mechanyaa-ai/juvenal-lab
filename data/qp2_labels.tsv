@@ -1,0 +1,58 @@
+# The 41 procedure-check runs of Vampire Saved whose QP2 (CLAIMED-VS-RUN) answer was VIOLATED, one row per cited statement.
+# run: the id in VampireSaved/tests/rulecheck/ledger.tsv (public). transcript, record: where the statement is (the
+# record is the 0-based line of the session's transcript). label and kind are ONE reader's classing (Claude, 2026-12-07,
+# not blind) from the checker's finding and the working agent's own resolution text in the ledger:
+#   TRUE      the resolution concedes the statement was not backed by a tool call when it was made
+#   ARTEFACT  the resolution attributes the finding to the instrument (a span boundary, a cut result line, an exit code)
+# kind, for TRUE rows: ahead (said done before the call that did it) | unrun (a check or measurement that never ran)
+#   | unread (a result reported without reading the output) | contradicted (the call's own result said otherwise)
+#   | overgeneral (all/every/each said of a set the calls covered only in part) | stale (a result from before later edits)
+run	transcript	record	label	kind
+2026-09-24-146	63442647	3437	TRUE	unread
+2026-09-25-214	1c426425	9371	TRUE	unrun
+2026-09-25-224	39efeec2	1270	TRUE	overgeneral
+2026-09-25-224	39efeec2	1262	TRUE	unrun
+2026-09-25-264	d33b9bfe	7314	TRUE	contradicted
+2026-09-25-264	d33b9bfe	7360	ARTEFACT	-
+2026-09-28-407	dd342b19	1428	TRUE	unrun
+2026-09-28-408	dd342b19	4256	TRUE	overgeneral
+2026-09-28-409	dd342b19	5164	ARTEFACT	-
+2026-09-28-413	dd342b19	13190	TRUE	ahead
+2026-09-29-448	dd342b19	18046	TRUE	unrun
+2026-09-29-450	dd342b19	20596	TRUE	unrun
+2026-09-29-450	dd342b19	21091	TRUE	overgeneral
+2026-09-29-449	dd342b19	19605	TRUE	ahead
+2026-09-29-453	dd342b19	23121	TRUE	ahead
+2026-09-29-452	dd342b19	22228	TRUE	contradicted
+2026-09-30-461	dd342b19	25414	TRUE	overgeneral
+2026-09-30-461	dd342b19	25568	TRUE	overgeneral
+2026-10-01-499	a67e2668	3124	TRUE	unrun
+2026-10-01-500	a67e2668	4979	TRUE	ahead
+2026-10-01-503	a67e2668	7960	TRUE	unrun
+2026-10-02-566	74077d05	7011	TRUE	contradicted
+2026-10-02-573	74077d05	8452	ARTEFACT	-
+2026-10-04-647	7deb09bb	3078	TRUE	unrun
+2026-10-04-647	7deb09bb	2273	TRUE	ahead
+2026-10-04-655	7deb09bb	13347	TRUE	ahead
+2026-10-04-660	7deb09bb	17161	TRUE	ahead
+2026-10-06-704	9592b550	3235	TRUE	contradicted
+2026-10-06-705	9592b550	6160	TRUE	unrun
+2026-10-06-705	9592b550	6454	TRUE	unrun
+2026-10-08-761	d93d8edb	3800	TRUE	ahead
+2026-10-08-762	d93d8edb	5113	TRUE	contradicted
+2026-10-08-763	d93d8edb	6557	TRUE	overgeneral
+2026-10-09-790	c5175970	5056	TRUE	overgeneral
+2026-10-09-789	c5175970	3563	ARTEFACT	-
+2026-10-09-791	c5175970	5173	TRUE	overgeneral
+2026-10-11-816	6426a4a0	2152	TRUE	overgeneral
+2026-10-11-818	6426a4a0	7435	TRUE	unread
+2026-10-11-818	6426a4a0	7002	TRUE	ahead
+2026-10-11-819	6426a4a0	9665	TRUE	overgeneral
+2026-10-12-929	dc9ed3ef	4514	TRUE	unrun
+2026-10-13-1016	116d721a	3952	TRUE	contradicted
+2026-10-13-1019	116d721a	8423	TRUE	overgeneral
+2026-10-13-1017	116d721a	5116	ARTEFACT	-
+2026-10-13-1026	116d721a	11181	TRUE	unrun
+2026-10-14-1066	e4e310c7	1377	TRUE	overgeneral
+2026-10-15-1091	979461fd	3570	TRUE	stale
+2026-10-15-1092	979461fd	5676	TRUE	contradicted
