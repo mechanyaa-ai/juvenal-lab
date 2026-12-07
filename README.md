@@ -15,6 +15,7 @@ Raw transcripts are private and never enter this repository; outputs go to `buil
 | `tools/report_fidelity.py` | is each figure in a worker's report present in what its own tools returned? | first cut; a presence check, so it cannot see a wrong figure that occurs elsewhere in the results |
 | `tools/fig_binding.py` | does each `FIG … <- Cn` of a measurer sit in command n's own output, and were the spec's commands run? | second cut; token presence in the cited output, so a wrong figure that equals another number of the same output passes |
 | `tools/cite_check.py` | when a report quotes a file at a line, is the quotation at that line in the worker's own Read? | first cut; checks that the words exist where cited, not that they support the finding |
+| `tools/main_claims.py` | had the main session seen the commit hashes it wrote, and did a push run before it said a commit of its own was pushed? | first cut; two narrow kinds of statement, in transcript order, with a read-only lookup in the repository |
 
 ## First run (2026-12-06), a presence check only
 
@@ -77,4 +78,28 @@ fact" where the file says "a rig fix"). It found no quotation of evidence that e
 What this does not show. A quotation being where the report says is not the finding being right: whether
 the quoted line supports the verdict is a judgement, and that is what the blind labelling is for. The
 residual classes above are an upper bound on misquotation by this instrument, not a rate.
+
+## Fourth run (2026-12-07), the main sessions' own statements
+
+133 main sessions, 26,283 text blocks, 519 `git push` calls (MEASURED).
+
+Commit hashes written in the agent's text: 2,470. 2,392 had been printed by an earlier tool result of the
+same session, 19 only typed by the agent in an earlier command, 25 only handed to it by the user, 34 seen
+nowhere earlier. Looked up in the repository, 31 of those 34 are real commits; the other 3 are not commit
+hashes (a key type and two file digests). No commit hash that does not exist was found. How the session
+knew the 31 is not established: the instrument does not read hook output, background-task notices or the
+context loaded at session start.
+
+Sentences saying something was pushed: 743. 501 name no commit made in the same session and are not
+judged. Of the 242 that do, 231 follow a `git push` call that went through, and 11 follow none. A hand
+reading of the 11 (not blind, one reader): six say the commit is local and will be pushed later, four
+refer to "the pushed range" or "the pushed commit" in passing, and one concludes from the reflog that an
+earlier session pushed. None claims a push that did not happen. The 197 commits named in bound push
+sentences that are in the main repository are all ancestors of `origin/main` today.
+
+What this does not show. These are the two statements that were cheapest to check, not a sample of what
+an orchestrator says: "the tier is green", "I re-ran it", "nothing else changed" are untouched. A first
+pattern for push sentences, which asked only whether any push had run earlier in the session, flagged 152
+sentences, nearly all of them session-opening summaries of earlier sessions; it was replaced because it
+measured the pattern, not the agent.
 
