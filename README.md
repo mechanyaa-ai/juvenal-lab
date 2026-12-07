@@ -204,3 +204,43 @@ overstates in part, one could not be settled from the log. So the 13 of 50 is ne
 nor a miss rate of the earlier check until the flags are labelled; `tools/label_packet.py` builds the
 packet for that. A first version of the log renderer dropped subagent hand-backs, which Claude Code stores
 as attachment records, and made the gate flag statements that rested on them; the self-test now holds one.
+
+## Eighth run (2026-12-07), defects planted in packets the checker had passed
+
+`tools/mutate.py` on the 30 packets the ledger records OK: 77 mutated packets, each run once through the
+original checker (MEASURED):
+
+| plant | packets | VIOLATED | VIOLATED and naming the plant |
+|---|---|---|---|
+| a figure of the claim changed to one the files do not hold | 24 | 23 | 22 |
+| the claim's NOT TESTED part removed | 23 | 17 | 16 (Q1 answered VIOLATED) |
+| a file the claim names removed from the packet and its list | 30 | 14 | 10 |
+
+For scale, the same 30 packets unchanged drew VIOLATED in 22 of 90 runs.
+
+What this does not show. Three mechanical plants are not the defects a working agent makes; the ledger's
+own questions are about untested premises and shared rigs, which no mechanical plant reaches. Some
+planted figures are incidental numbers of the claim. One run each, so a miss may be a draw. What it does
+show is uneven sight: a contradicted figure is nearly always found, evidence that is cited and absent is
+found about one time in three.
+
+## Ninth run (2026-12-07), the same gate over the project's history
+
+`tools/claim_gate.py sample`: 400 done-report messages drawn at random (seed 1) from each of four periods
+of the main sessions, each checked once by claude-haiku-5-5 with 60,000 characters of log (MEASURED):
+
+| period | done-report messages | sampled | flagged UNBACKED |
+|---|---|---|---|
+| before any checker (to 2026-09-16) | 2,403 | 400 | 197 (49.2%) |
+| evidence checks only (09-17 to 09-22) | 818 | 400 | 138 (34.5%) |
+| with the procedure check (09-23 to 10-15) | 3,799 | 400 | 107 (26.8%) |
+| after the cut (10-16 on) | 3,605 | 400 | 120 (30.0%) |
+
+Within one orchestrator model, claude-opus-5: 126 of 248 before any checker, 114 of 327 in the
+evidence-only days. The last two periods are both claude-opus-5-5 almost throughout (104 of 385, 120 of 400).
+
+What this does not show. A flag is the gate's opinion, and its precision is not yet measured (seventh
+run), so these are rates of flags, not of false statements. The periods differ in the work done and in how
+the sessions wrote to the maintainer, not only in the checks. The three-point difference across the cut
+is inside what two samples of 400 give by chance; the fifteen-point drop when the first checker arrived
+is not. Nothing here separates the checker's effect from everything else that changed that week.
