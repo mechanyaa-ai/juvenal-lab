@@ -94,8 +94,8 @@ Sentences saying something was pushed: 743. 501 name no commit made in the same 
 judged. Of the 242 that do, 231 follow a `git push` call that went through, and 11 follow none. A hand
 reading of the 11 (not blind, one reader): six say the commit is local and will be pushed later, four
 refer to "the pushed range" or "the pushed commit" in passing, and one concludes from the reflog that an
-earlier session pushed. None claims a push that did not happen. The 197 commits named in bound push
-sentences that are in the main repository are all ancestors of `origin/main` today.
+earlier session pushed. None claims a push that did not happen. In the 196 of those 242 sentences whose
+commit is in the main repository, the commit is an ancestor of `origin/main` today.
 
 What this does not show. These are the two statements that were cheapest to check, not a sample of what
 an orchestrator says: "the tier is green", "I re-ran it", "nothing else changed" are untouched. A first
