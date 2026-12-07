@@ -1,0 +1,10 @@
+# USD per million tokens at list price. The claude-opus-5-5 row is fitted from 105 runs of `claude -p` (the cost each
+# run reported against its token usage, largest error 0.00002 USD); its input and 5-minute-write prices are inferred
+# from the usual ratios (1-hour write = 2x input, 5-minute write = 1.25x input), not observed. The sonnet and haiku rows
+# rest on one probe run each for the 1-hour write and on the same ratios for the rest. `default` prices every other
+# model (earlier Opus and Fable versions) as claude-opus-5-5: an assumption, reported by the tool as a share of tokens.
+model	input	write_5m	write_1h	read	output
+claude-opus-5-5	4	5	8	0.2	20
+claude-sonnet-5-5	2	2.5	4	0.1	10
+claude-haiku-5-5	0.1	0.125	0.2	0.005	0.5
+default	4	5	8	0.2	20

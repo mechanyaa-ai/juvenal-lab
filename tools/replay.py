@@ -196,7 +196,7 @@ def run_one(work, arm, tok, rep, sysprompt, timeout):
     else:
         last = out.with_suffix('.last')
         out.parent.mkdir(parents=True, exist_ok=True)
-        cmd = ['codex', 'exec', '--sandbox', 'read-only', '--skip-git-repo-check', '-C', str(root),
+        cmd = ['codex', 'exec', '--sandbox', 'read-only', '--skip-git-repo-check', '--ephemeral', '-C', str(root),
                '--output-last-message', str(last), '-']
         p = subprocess.run(cmd, input=sysprompt + '\n\n' + prompt, capture_output=True, text=True, timeout=timeout)
         if not last.exists() or not last.read_text().strip():
