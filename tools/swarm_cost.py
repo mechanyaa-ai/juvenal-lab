@@ -31,7 +31,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-RC = re.compile(r'rulecheck\.py\s+(prepare|record|resolve|withdraw)\b(?!\s+(?:-h|--help))')
+RC = re.compile(r"""rulecheck\.py[\s"',\\]+(prepare|record|resolve|withdraw)\b(?![\s"',\\]+(?:-h|--help))""")  # also a call made through subprocess
 TOUCH = re.compile(r'rulecheck|rule-checker|verdict_')
 HERE = Path(__file__).resolve().parent.parent
 
@@ -180,15 +180,16 @@ def selftest():
             A('1'), A('2', 'python3 tools/rulecheck.py prepare --decision build', 't1'), R('t1', 'prepared run 1'), A('3'),
             A('4', 'python3 tools/rulecheck.py record 1', 't2'), R('t2', 'plant CAUGHT\nVERDICT: VIOLATED\nstops'), A('5'),
             A('6', 'python3 tools/rulecheck.py resolve 1 --how x', 't3'), R('t3', 'resolved 1: x'), A('7'),
-            A('8', 'python3 tools/rulecheck.py prepare -h', 't4'), R('t4', 'usage'), A('9'), A('9')]))
+            A('8', 'python3 tools/rulecheck.py prepare -h', 't4'), R('t4', 'usage'), A('9'), A('9'),
+            A('10', 'python3 - <<EOF\nsubprocess.run(["tools/rulecheck.py", "prepare", "--decision"])\nEOF', 't5'), R('t5', 'prepared run 2'), A('11')]))
         st = [c[3] for c in calls(p)]
-        check('calls are put in work, check and answer by the check\'s own commands', st == ['work', 'check:touch', 'check:other', 'check:touch', 'answer', 'answer', 'work', 'work', 'work'])
-        check('a help call does not open a check, and a repeated message id is one call', len(st) == 9)
+        check('calls are put in work, check and answer by the check\'s own commands', st == ['work', 'check:touch', 'check:other', 'check:touch', 'answer', 'answer', 'work', 'work', 'work', 'check:touch', 'check:other'])
+        check('a help call does not open a check, a repeated message id is one call, and a prepare through subprocess opens one', len(st) == 11)
         os.makedirs(os.path.join(td, 's', 'subagents'))
         open(os.path.join(td, 's', 'subagents', 'agent-a.meta.json'), 'w').write('{"agentType": "rule-checker"}')
         open(os.path.join(td, 's', 'subagents', 'agent-a.jsonl'), 'w').write(json.dumps({'type': 'user', 'message': {'content': 'answer QP1 to QP5'}}) + '\n' + A('z'))
         out, day, unk = session(p, P, 'm')
-        check('a session sums its buckets and its readers', round(out['orchestrator:check:touch'][0]) == 20 and round(out['orchestrator:check:other'][0]) == 10 and round(out['orchestrator:answer'][0]) == 20 and round(out['agent:rule-checker:procedure'][0]) == 10 and day == '2026-01-02')
+        check('a session sums its buckets and its readers', round(out['orchestrator:check:touch'][0]) == 30 and round(out['orchestrator:check:other'][0]) == 20 and round(out['orchestrator:answer'][0]) == 20 and round(out['agent:rule-checker:procedure'][0]) == 10 and day == '2026-01-02')
         out, _, unk = session(p, {'other': P['m']}, 'other')
         check('a model with no price row is priced by the fallback and counted', unk > 0)
     print('SELFTEST ' + ('FAIL' if bad else 'PASS'))
