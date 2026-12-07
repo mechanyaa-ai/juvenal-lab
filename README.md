@@ -14,6 +14,7 @@ Raw transcripts are private and never enter this repository; outputs go to `buil
 |---|---|---|
 | `tools/report_fidelity.py` | is each figure in a worker's report present in what its own tools returned? | first cut; a presence check, so it cannot see a wrong figure that occurs elsewhere in the results |
 | `tools/fig_binding.py` | does each `FIG … <- Cn` of a measurer sit in command n's own output, and were the spec's commands run? | second cut; token presence in the cited output, so a wrong figure that equals another number of the same output passes |
+| `tools/cite_check.py` | when a report quotes a file at a line, is the quotation at that line in the worker's own Read? | first cut; checks that the words exist where cited, not that they support the finding |
 
 ## First run (2026-12-06), a presence check only
 
@@ -48,4 +49,32 @@ What this does not show. The wrong figure was known before the tool was written,
 instrument's must-fire case, not a discovery; the rate at which the instrument finds an unknown wrong
 figure is unmeasured. One wrong line in 3,530 checkable ones is therefore a floor for tightly specified
 measurers, and says nothing about workers with a looser brief.
+
+## Third run (2026-12-07), checker quotations against the lines they cite
+
+3,201 rule-checker transcripts, 2,814 with at least one `path:line` citation; 30,889 citations, 15,166 of
+them with a quotation attached (MEASURED):
+
+| where the quotation was found | citations | share of quoted |
+|---|---|---|
+| in the cited lines | 13,972 | 92.1% |
+| within 3 lines of them | 405 | 2.7% |
+| in the cited file, further away | 354 | 2.3% |
+| in another file the worker read | 235 | 1.5% |
+| only in the prompt | 107 | 0.7% |
+| in nothing the worker was shown | 85 | 0.6% |
+| only in another tool result | 8 | 0.1% |
+
+The 15,723 citations with no quotation attached are not checked; 334 of them cite a line the worker was
+never shown under that number.
+
+A hand reading of 64 flagged quotations over four passes (not blind, one reader, the tool changing between
+passes) found: quotations my pairing attached to the wrong citation; line numbers given in the original
+file's numbering where the worker read a numbered excerpt; the claim quoted next to the line that
+contradicts it; wording condensed or paraphrased inside quotation marks; and one changed word ("a rig
+fact" where the file says "a rig fix"). It found no quotation of evidence that exists nowhere.
+
+What this does not show. A quotation being where the report says is not the finding being right: whether
+the quoted line supports the verdict is a judgement, and that is what the blind labelling is for. The
+residual classes above are an upper bound on misquotation by this instrument, not a rate.
 
